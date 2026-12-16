@@ -1,0 +1,325 @@
+/* Aurion Jewellery
+   1. Fonts  2. Tokens  3. Base  4. Components  5. Header  6. Hero
+   7. Sections  8. Footer  9. Motion */
+
+/* 1. Fonts (self-hosted, OFL; see assets/fonts) */
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/cormorant-garamond-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/cormorant-garamond-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Jost";src:url("../fonts/jost-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Jost";src:url("../fonts/jost-400.woff2") format("woff2");font-weight:400;font-display:swap}
+
+/* 2. Tokens: art direction lives here */
+:root{
+  /* Type: a high-contrast Garamond for display, a geometric sans for text */
+  --font-display:"Cormorant Garamond",Garamond,Georgia,serif;
+  --font-text:Jost,"Helvetica Neue",Arial,sans-serif;
+
+  /* Palette: ivory, near-black ink, one champagne gold */
+  --ivory:#F7F3EC; --ivory-2:#EFE8DC; --ink:#14110F; --ink-2:#1F1A16;
+  --gold:#B8975A;       /* rules and accents; as text only on ink (6.8:1) */
+  --gold-light:#D3B985; /* hover fill for solid buttons */
+  --gold-deep:#7A5F30;  /* gold text on ivory (5.4:1) */
+  --muted:#5E554C;      /* secondary text on ivory */
+  --ivory-soft:#CEC5B7; /* secondary text on ink (11:1) */
+  --rule:rgb(184 151 90 / .45);
+  --glow:#3A3027;
+
+  /* Spacing scale */
+  --space-1:.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2.5rem;
+  --space-5:4rem; --space-6:6.5rem; --space-7:10rem;
+  --pad:clamp(1.25rem,5vw,5rem);
+  --section:clamp(var(--space-5),8vw,8rem);
+  --header-h:4rem; --measure:36rem; --max:84rem;
+
+  /* Motion */
+  --ease:cubic-bezier(.2,.6,.2,1); --dur:.9s;
+}
+
+/* 3. Base */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font:300 1.0625rem/1.7 var(--font-text);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.dark :focus-visible{outline-color:var(--gold)}
+::selection{background:var(--gold);color:var(--ink)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.08;text-wrap:balance}
+.promise-num,.index-num{font-variant-numeric:lining-nums}
+h2{font-size:clamp(2.4rem,5.2vw,4.25rem);letter-spacing:-.005em}
+h3{font-size:1.55rem;font-weight:500;line-height:1.2}
+p{text-wrap:pretty}
+.dark{background:var(--ink);color:var(--ivory)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--space-2);top:-5rem;z-index:10;background:var(--ink);color:var(--ivory);padding:.75rem 1rem}
+.skip:focus{top:var(--space-2)}
+
+/* 4. Components */
+.label{font:400 .75rem/1.4 var(--font-text);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep)}
+.dark .label,.gold{color:var(--gold)}
+.wrap{max-width:var(--max);margin-inline:auto}
+
+/* Signature: the Aurion arc, a 1px gold drape */
+/* Small arc leads each section label, like a clasp before the chain */
+.head .label{display:flex;align-items:center;gap:.85rem;margin-bottom:var(--space-2)}
+.head .label::before{content:"";flex:none;width:2.25rem;height:.7rem;margin-top:-.35rem;background:url("../img/arc.svg") center/100% 100% no-repeat}
+.head p:not(.label){max-width:var(--measure);margin-top:var(--space-3);color:var(--muted)}
+.dark .head p:not(.label){color:var(--ivory-soft)}
+.head--center{text-align:center}
+.head--center .label{justify-content:center}
+.head--center p:not(.label){margin-inline:auto}
+
+/* Links: a gold underline that grows from the left */
+.link{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.link:hover,.link:focus-visible{background-size:100% 1px}
+
+/* Buttons: square, tracked, fill with gold */
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.9rem 1.75rem;border:1px solid var(--gold);font:400 .75rem/1.2 var(--font-text);letter-spacing:.2em;text-transform:uppercase;text-align:center;transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease)}
+.button--solid{background:var(--gold);color:var(--ink)}
+.button--solid:hover{background:var(--gold-light);border-color:var(--gold-light)}
+.button--ghost{color:var(--gold)}
+.button--ghost:hover{background:var(--gold);color:var(--ink)}
+
+/* Frames: swap the img src for a photo later; no CSS changes needed */
+.frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+
+/* 5. Header */
+.header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:var(--header-h);padding:0 var(--pad);background:var(--ivory);border-bottom:1px solid var(--gold)}
+.wordmark{flex:none;display:inline-flex;align-items:center;min-height:44px;font:500 1.5rem/1 var(--font-display);letter-spacing:.38em}
+.nav{display:flex;align-self:stretch;align-items:center;gap:clamp(1.25rem,2.6vw,2.5rem);min-width:0}
+.nav a{display:inline-flex;align-items:center;min-height:44px;flex:none;font:400 .75rem/1 var(--font-text);letter-spacing:.2em;text-transform:uppercase}
+.nav a.link{background-position:0 calc(50% + .9em)}
+/* Phones: wordmark on its own row, all five links on a second row (nothing clipped) */
+@media (max-width:47.99rem){
+  :root{--header-h:6.25rem}
+  .header{flex-direction:column;justify-content:center;gap:0;padding-top:.35rem}
+  .wordmark{min-height:2.75rem;font-size:1.35rem;letter-spacing:.42em;margin-right:-.42em}
+  .nav{align-self:stretch;justify-content:space-between;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rule)}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:.6875rem;letter-spacing:.12em}
+}
+
+/* 6. Hero: the whole pitch fits the first screen */
+.hero{display:grid;grid-template-rows:auto minmax(0,1fr);
+  min-height:clamp(34rem,calc(100vh - var(--header-h)),52rem);
+  min-height:clamp(34rem,calc(100svh - var(--header-h)),52rem)}
+.hero-copy{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:var(--space-4) var(--pad) var(--space-3)}
+.hero h1{font-size:clamp(2.6rem,min(11vw,12vh),6rem);line-height:1;letter-spacing:-.01em;margin:var(--space-2) 0}
+.hero h1 span{display:inline-block}
+.hero-lede{max-width:27rem;color:var(--ivory-soft)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;width:100%;max-width:22rem;margin-top:var(--space-3)}
+.hero-actions .button{flex:1 1 100%}
+.hero-index ul{display:flex;flex-wrap:wrap;align-items:center;margin-top:var(--space-3)}
+.hero-index li{display:flex;align-items:center}
+.hero-index li+li::before{content:"";width:3px;height:3px;margin:0 .55rem;background:var(--gold);border-radius:50%}
+.hero-index a{display:inline-flex;align-items:center;min-height:44px;font:400 .75rem/1 var(--font-text);letter-spacing:.12em;text-transform:uppercase}
+.hero-index a.link{background-position:0 calc(50% + .9em)}
+.hero-cue{display:none}
+
+.hero-art{position:relative;min-height:10rem;max-height:36vh;max-height:36svh;overflow:hidden;
+  background:radial-gradient(ellipse 60% 80% at 50% 35%,var(--glow),var(--ink) 75%)}
+/* Image and arc share one viewBox and both "contain" from the top, so the arc always frames the piece.
+   The top edge fades out so the chain emerges from the dark instead of being cut by a line. */
+.hero-piece{position:absolute;inset:0 var(--space-2);
+  -webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.hero-piece img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0}
+.hero-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* No dasharray here: Chrome miscomputes dashes with pathLength + non-scaling-stroke, breaking the arc into fragments */
+.hero-arc path,.contact-arc path{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke}
+
+@media (min-width:30rem){.hero-index li+li::before{margin:0 .9rem}.hero-index a{letter-spacing:.16em}}
+
+/* Split layout from tablet width up, whatever the window shape.
+   (Was orientation-based, so tall or narrowed desktop windows fell back to the stacked phone layout.) */
+@media (min-width:48rem){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;
+    min-height:clamp(34rem,calc(100vh - var(--header-h)),52rem);min-height:clamp(34rem,calc(100svh - var(--header-h)),52rem)}
+  .hero-copy{padding:var(--space-5) var(--space-4) var(--space-5) var(--pad)}
+  .hero h1{font-size:clamp(3.25rem,min(7vw,11vh),6.5rem);margin:var(--space-3) 0}
+  .hero h1 span{display:block}
+  .hero-lede{font-size:1.125rem}
+  .hero-actions{max-width:34rem;margin-top:var(--space-4)}
+  .hero-actions .button{flex:1 1 auto;padding-inline:1.4rem}
+  .hero-piece{inset:var(--space-4) var(--space-3) 0}
+  .hero-art{max-height:none;min-height:0;border-left:1px solid var(--rule);
+    background:radial-gradient(ellipse 65% 60% at 50% 45%,var(--glow),var(--ink) 75%)}
+  .hero-cue{position:absolute;left:var(--pad);bottom:0;display:flex;flex-direction:column;align-items:center;gap:.6rem;font:400 .625rem/1 var(--font-text);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .hero-cue::after{content:"";width:1px;height:2.75rem;background:var(--gold);transform-origin:top}
+}
+@media (min-width:64rem){
+  .hero-copy{padding-right:var(--space-5)}
+  .hero-piece{inset:var(--space-5) var(--space-5) var(--space-2)}
+}
+@media (min-width:90rem){.hero{grid-template-columns:minmax(0,11fr) minmax(0,13fr)}}
+/* Short laptop screens: tighten the copy so the whole pitch stays above the fold */
+@media (min-width:48rem) and (max-height:50rem){
+  .hero-copy{padding-block:var(--space-4)}
+  .hero-cue{display:none}
+  .hero h1{margin:var(--space-2) 0}
+  .hero-actions{margin-top:var(--space-3)}
+}
+/* Very short screens (landscape phones): copy only */
+@media (max-height:34rem){
+  .hero{min-height:0;grid-template-columns:1fr}
+  .hero-art,.hero-cue{display:none}
+  .hero-copy{padding-block:var(--space-3)}
+  .hero h1{font-size:clamp(2.2rem,9vh,3rem);margin:var(--space-1) 0}
+  .hero h1 span{display:inline-block}
+  .hero-actions{max-width:none;margin-top:var(--space-3)}
+  .hero-actions .button{flex:0 1 auto}
+  .hero-index ul{margin-top:var(--space-1)}
+}
+
+/* 7. Sections */
+.section{padding:var(--section) var(--pad);scroll-margin-top:0}
+.section--tint{background:var(--ivory-2)}
+
+/* Collections: numbered editorial index.
+   Phones: number | name over note | thumb. Desktop: number | name | note | thumb on one line. */
+.collections{display:grid;gap:var(--space-4)}
+.index{border-bottom:1px solid var(--rule)}
+.index a{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr) 3.5rem;grid-template-rows:auto auto;align-items:center;column-gap:var(--space-2);padding:var(--space-3) 0;border-top:1px solid var(--rule)}
+.index-num{grid-row:1/3;align-self:center;font:400 .75rem/1 var(--font-text);letter-spacing:.2em;color:var(--gold-deep)}
+.index-name{grid-column:2;grid-row:1;font:400 clamp(2.1rem,6vw,4.25rem)/1.1 var(--font-display);transition:transform .6s var(--ease),color .6s var(--ease)}
+.index-note{grid-column:2;grid-row:2;margin-top:.35rem;font-size:.9375rem;line-height:1.4;color:var(--muted);transition:transform .6s var(--ease)}
+.index-thumb{grid-column:3;grid-row:1/3;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.index-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.index a:hover .index-name,.index a:focus-visible .index-name{transform:translateX(.75rem);color:var(--gold-deep)}
+.index a:hover .index-thumb img,.index a:focus-visible .index-thumb img{transform:scale(1.08)}
+.index a:focus-visible{outline-offset:-2px}
+@media (min-width:64rem){
+  .collections{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-6);align-items:start}
+  .collections .head{position:sticky;top:var(--space-5)}
+  .index a{grid-template-columns:3rem minmax(0,1fr) minmax(0,13rem) 4.5rem;grid-template-rows:auto;column-gap:var(--space-3);padding:var(--space-3) 0}
+  .index-num{grid-row:1}
+  .index-name{grid-column:2}
+  .index-note{grid-column:3;grid-row:1;margin:0}
+  .index-thumb{grid-column:4;grid-row:1}
+  .index a:hover .index-note,.index a:focus-visible .index-note{transform:translateX(.35rem)}
+}
+
+/* Signature pieces: a led grid, one feature piece */
+.pieces-head{display:grid;gap:var(--space-3);margin-bottom:var(--space-5)}
+.pieces{display:grid;gap:var(--space-5) var(--space-3)}
+.card{display:flex;flex-direction:column;scroll-margin-top:var(--space-3)}
+.card-body{display:flex;flex-direction:column;flex:1;padding-top:var(--space-2)}
+.card-kicker{margin-bottom:.35rem}
+.card h3{font-size:1.6rem}
+.material{margin:.25rem 0 var(--space-2);font-size:.9375rem;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-top:auto;padding-top:.25rem;border-top:1px solid var(--rule)}
+.price{font:italic 400 1.15rem/1.2 var(--font-display);color:var(--muted)}
+.enquire{display:inline-flex;align-items:center;min-height:44px;font:400 .75rem/1 var(--font-text);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.enquire.link{background-position:0 calc(50% + .9em)}
+.card:hover .frame img,.card:focus-within .frame img{transform:scale(1.04)}
+.card:target .frame{outline:1px solid var(--gold);outline-offset:.5rem}
+.feature-text{margin-top:var(--space-2);max-width:30rem;color:var(--muted)}
+
+.card-note{justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-3);background:var(--ink);color:var(--ivory)}
+.card-note .label{display:flex;align-items:center;gap:.85rem}
+.card-note .label::before{content:"";flex:none;width:2.25rem;height:.7rem;margin-top:-.35rem;background:url("../img/arc.svg") center/100% 100% no-repeat}
+.card-note h3{margin-top:var(--space-2);font-size:1.9rem;font-weight:400}
+.card-note p:not(.label){margin-top:var(--space-2);color:var(--ivory-soft)}
+.card-note .enquire{color:var(--gold);align-self:flex-start}
+
+/* Phones: compact rows so the list stays short; the feature stays large */
+@media (max-width:35.99rem){
+  .pieces{gap:var(--space-4)}
+  .card:not(.card--feature):not(.card-note){display:grid;grid-template-columns:minmax(6.5rem,38%) minmax(0,1fr);gap:var(--space-2);align-items:start}
+  .card:not(.card--feature):not(.card-note) .card-body{padding-top:0}
+  .card:not(.card--feature):not(.card-note) h3{font-size:1.4rem}
+  .card-foot{flex-wrap:wrap;column-gap:var(--space-2);row-gap:0}
+}
+@media (min-width:36rem){
+  .pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card--feature{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);align-items:end}
+  .card--feature .card-body{padding-top:0}
+  .card--feature h3{font-size:clamp(2rem,4vw,3rem);font-weight:400}
+}
+@media (min-width:48rem){
+  .pieces-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+  .pieces-head .intro{justify-self:end;max-width:26rem}
+}
+@media (min-width:64rem){
+  .pieces{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card--feature{grid-column:span 2;grid-row:span 2;display:flex;gap:0;align-items:stretch}
+  .card--feature .frame{flex:1 1 auto;aspect-ratio:auto;min-height:24rem}
+  .card--feature .frame img{position:absolute;inset:0;object-position:50% 80%}
+  .card--feature .card-body{flex:none;padding-top:var(--space-3)}
+}
+.intro{color:var(--muted)}
+
+/* Story: full-bleed split on ink */
+.story{display:grid}
+.story-art{aspect-ratio:4/5;max-height:75vh;max-height:75svh;width:100%;background:var(--ink-2)}
+.story-art img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.story-text{padding:var(--section) var(--pad);max-width:44rem}
+.story-text p:not(.label){margin-top:var(--space-3);color:var(--ivory-soft)}
+.story-text p.pull{margin:var(--space-4) 0;padding-left:var(--space-3);border-left:1px solid var(--gold);font:italic 400 clamp(1.7rem,3vw,2.4rem)/1.2 var(--font-display);color:var(--gold)}
+@media (min-width:48rem){
+  .story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+  .story-art{aspect-ratio:auto;max-height:none;min-height:100%}
+  .story-text{align-self:center;padding-left:clamp(var(--space-4),7vw,var(--space-6))}
+}
+
+/* Promise: three numbered columns, no images */
+.promise{display:grid;gap:var(--space-5);margin-top:var(--space-5)}
+.promise li{display:grid;align-content:start;gap:var(--space-2)}
+.promise-num{display:block;padding-bottom:var(--space-2);border-bottom:1px solid var(--rule);font:300 clamp(3rem,6vw,4.75rem)/1 var(--font-text);letter-spacing:-.01em;color:var(--gold-deep)}
+.promise h3{margin-top:var(--space-1)}
+.promise p{color:var(--muted);max-width:24rem}
+@media (min-width:48rem){.promise{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}}
+
+/* Care: one narrow column */
+.care{max-width:var(--measure);margin-inline:auto}
+.care-list{counter-reset:care;margin-top:var(--space-5)}
+.care-list li{counter-increment:care;position:relative;padding:var(--space-3) 0 var(--space-3) 3rem;border-top:1px solid var(--rule)}
+.care-list li:last-child{border-bottom:1px solid var(--rule)}
+.care-list li::before{content:counter(care,lower-roman) ".";position:absolute;left:0;top:var(--space-3);font:italic 400 1.5rem/1.2 var(--font-display);color:var(--gold-deep)}
+.care-list p{margin-top:.35rem;color:var(--muted)}
+.care-note{margin-top:var(--space-4);font-size:.9375rem;color:var(--muted)}
+
+/* Contact: centred on ink, the large arc behind */
+.contact{position:relative;overflow:hidden;text-align:center;padding-block:clamp(var(--space-6),12vw,var(--space-7))}
+.contact-arc{position:absolute;left:50%;top:0;width:min(64rem,130%);height:clamp(12rem,32vw,24rem);transform:translateX(-50%);opacity:.55;pointer-events:none}
+.contact-inner{position:relative;max-width:var(--measure);margin-inline:auto}
+.contact-inner>p:not(.label){margin-top:var(--space-3);color:var(--ivory-soft)}
+.contact .button{margin-top:var(--space-4)}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--space-4);margin-top:var(--space-3)}
+.contact-links a{display:inline-flex;align-items:center;min-height:44px}
+.contact-links a.link{background-position:0 calc(50% + .85em)}
+
+/* 8. Footer */
+.footer{background:var(--ink-2);color:var(--ivory-soft);padding:var(--space-5) var(--pad) var(--space-4);font-size:.9375rem}
+.footer-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2);padding-bottom:var(--space-4);border-bottom:1px solid var(--rule)}
+.footer .wordmark{color:var(--ivory)}
+.footer-cols{display:grid;gap:var(--space-4);padding-top:var(--space-4)}
+.footer h2{margin-bottom:var(--space-1);font:400 .75rem/1.4 var(--font-text);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ivory)}
+.footer a.link{background-position:0 calc(50% + .85em)}
+@media (min-width:48rem){.footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 9. Motion: content is visible without JS; .js is added by main.js */
+/* The arc opens outward from its lowest point, like a chain settling */
+@keyframes draw{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes cue{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-arc{animation:draw 1.6s var(--ease) .15s both}
+.hero-piece img{animation:fade 1.4s var(--ease) both}
+.hero-cue::after{animation:cue 2.8s var(--ease) 1.8s infinite both}
+.js .reveal{opacity:0;transform:translateY(1.5rem);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.js .reveal.seen,.js .reveal:focus-within,.js .reveal:target{opacity:1;transform:none}
+.pieces .reveal:nth-child(4n+2){transition-delay:.08s}
+.pieces .reveal:nth-child(4n+3){transition-delay:.16s}
+.pieces .reveal:nth-child(4n){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .card:hover .frame img,.card:focus-within .frame img,.index a:hover .index-name,.index a:focus-visible .index-name,.index a:hover .index-note,.index a:focus-visible .index-note,.index a:hover .index-thumb img,.index a:focus-visible .index-thumb img{transform:none}
+}
+@media print{.js .reveal{opacity:1;transform:none}.hero-cue{display:none}}
+@media (forced-colors:active){.hero-index li+li::before,.hero-cue::after{background:CanvasText}}
